@@ -25,7 +25,16 @@ Tarefa difícil (taskkit de 4 módulos, 21 testes visíveis + 10 ocultos, via `c
 
 Mini PC (Ryzen 6800H, iGPU, Vulkan; detalhes em `danielminson/minipc-infra` docs/07): gpt-oss-20b 14,9 tok/s, Gemma 26B 10,7, Qwen3.6 Q3 12,4. Esta máquina é 3-6x mais rápida.
 
-## 2026-12-14 — Qwen4-35B-A3B (em andamento)
+## 2026-12-14 — Qwen4-35B-A3B Compact no Strata
 
-- llama.cpp b12032 **não carrega** o Qwen4: `unknown pre-tokenizer type: 'qwen4'`. Precisa de build mais novo.
-- Strata 0.2.31 (motor Qwen4 0.1.79, cuda13): pack **Compact** (27,2 GB) em download. Resultado de velocidade: pendente.
+Strata 0.2.31 (motor Qwen4 0.1.79, cuda13), pack **Compact** (27,2 GB), contexto 64k, visão off, MTP sidecar ligado, `--tune skip`. Duas requisições curtas (prompt ~43 tokens), uma execução cada:
+
+| Requisição | Prefill | Decode | Observação |
+|---|---|---|---|
+| 1 (cache frio) | 3,2 tok/s | 6,3 tok/s | 400 tokens, drafts aceitos 14/23 |
+| 2 (cache quente) | 14,0 tok/s | **15,1 tok/s** | 600 tokens, drafts aceitos 0/11 |
+
+- Taxa de acerto do cache de experts: ~71-73%.
+- Comparação: o Qwen3.6-35B-A3B MTP no llama.cpp faz ~41-44 tok/s de decode nesta máquina, ou seja, o Qwen4 Compact no Strata ficou ~3x mais lento.
+- **Não medido:** prefill com prompt longo (o relevante para Claude Code, 17-22k tokens), qualidade em código, e Strata com `--tune thorough`. Os prompts tinham ~43 tokens, então o prefill acima não é representativo.
+- O llama.cpp b12032 não carrega o Qwen4 (`unknown pre-tokenizer type: 'qwen4'`).

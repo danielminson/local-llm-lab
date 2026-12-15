@@ -25,3 +25,15 @@ Resultado: Strata 0.2.31 (build 0.1.80) em `E:\llm\strata\terminal\current\bin\s
 - Qwen4 tem tamanhos próprios: Compact (27,2 GB), Balanced (36,8 GB), Ultra, UD-IQ3_XXS (32,4 GB com MTP), UD-IQ4_XS, UD-Q4_K_M/XL e outros.
 - O motor do Qwen4 baixa à parte (0.1.79, 756 MB), em pasta de dados padrão, não em `--data-dir`.
 - Porta padrão 8080; `strata connect` mostra como ligar Claude Code, Codex CLI, OpenCode.
+- Anthropic API em `http://127.0.0.1:8080` (sem `/v1`), OpenAI API em `http://127.0.0.1:8080/v1`. Id do modelo: `qwen4-35b-a3b-compact`.
+- Log do motor: `C:\Users\danie\AppData\Local\Strata\launch\compact-64k.engine.log`.
+- O servidor caiu sozinho duas vezes quando iniciado fora de tarefa gerenciada (learning 11). Para encerrar de forma limpa: `strata launch --stop` ("Stopped compact-64k"); depois disso a porta 8080 fecha e a VRAM volta a ~0,5 GB.
+
+## Como retomar
+
+```powershell
+E:\llm\strata\terminal\current\bin\strata.cmd launch --family qwen4-35b-a3b --model compact --data-dir E:\llm\strata\data --context 65536 --vision off --yes --no-tui
+bash bench/taskkit/run_cc.sh qwen4 qwen4-35b-a3b-compact 8080
+```
+
+Modelo (27,2 GB) e motor já estão em disco; não precisa baixar de novo.

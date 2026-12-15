@@ -11,3 +11,5 @@
 9. **Um motor novo pode não aceitar a sua quantização.** O Strata só roda os tamanhos da lista dele por família (Qwen4: Compact, Balanced, Ultra e alguns UD-*); o UD-IQ2_XS baixado não é aceito. Rode `strata launch ... --plan` antes de baixar.
 10. **Python não está no PATH do Windows.** Use `uv run python`.
 11. **Servidor iniciado fora da tarefa em segundo plano da ferramenta morre sozinho.** O `strata launch` subido com `Start-Process` caiu depois de um tempo; rode como tarefa em segundo plano gerenciada (e mantenha o processo vivo).
+12. **O taskkit estava só no scratchpad de uma sessão e foi apagado.** Foi reconstruído a partir do log da sessão em `bench/taskkit/` (a referência passa 31/31; o template falha 14 dos 21 visíveis). Todo harness de teste entra no repo no dia em que é criado.
+13. **Qwen4 Compact no Strata iguala a nota do Qwen3.6 MTP no taskkit, mas leva 3x mais tempo** (656 s vs 217 s), consistente com prefill 258 vs 700-850 tok/s e decode 16 vs 41-44 tok/s.

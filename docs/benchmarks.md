@@ -36,5 +36,6 @@ Strata 0.2.31 (motor Qwen4 0.1.79, cuda13), pack **Compact** (27,2 GB), contexto
 
 - Taxa de acerto do cache de experts: ~71-73%.
 - Comparação: o Qwen3.6-35B-A3B MTP no llama.cpp faz ~41-44 tok/s de decode nesta máquina, ou seja, o Qwen4 Compact no Strata ficou ~3x mais lento.
-- **Não medido:** prefill com prompt longo (o relevante para Claude Code, 17-22k tokens), qualidade em código, e Strata com `--tune thorough`. Os prompts tinham ~43 tokens, então o prefill acima não é representativo.
+- **Prompt longo (29.132 tokens, uma execução, cache vazio):** prefill **258 tok/s** (112,9 s para ler o prompt), decode 16,7 tok/s, drafts aceitos 6/15. O Qwen3.6 MTP no llama.cpp faz ~700-850 tok/s de prefill, ou seja, ~3x mais rápido. Um prompt do Claude Code (17-22k tokens) leva ~70-85 s só para a primeira leitura com o Compact.
+- **Não medido:** qualidade em código, Strata com `--tune thorough`, reaproveitamento de prefixo entre requisições. Os dois primeiros prompts tinham ~43 tokens, então o prefill da tabela acima não é representativo; vale o do prompt longo.
 - O llama.cpp b12032 não carrega o Qwen4 (`unknown pre-tokenizer type: 'qwen4'`).

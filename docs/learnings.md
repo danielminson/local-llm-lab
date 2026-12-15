@@ -10,3 +10,4 @@
 8. **Antes de rodar instalador de terceiros, ler o script.** O `install.ps1` do Strata instala só no nível do usuário, confere SHA-256 e assinatura, e mexe só no PATH do usuário.
 9. **Um motor novo pode não aceitar a sua quantização.** O Strata só roda os tamanhos da lista dele por família (Qwen4: Compact, Balanced, Ultra e alguns UD-*); o UD-IQ2_XS baixado não é aceito. Rode `strata launch ... --plan` antes de baixar.
 10. **Python não está no PATH do Windows.** Use `uv run python`.
+11. **Servidor iniciado fora da tarefa em segundo plano da ferramenta morre sozinho.** O `strata launch` subido com `Start-Process` caiu depois de um tempo; rode como tarefa em segundo plano gerenciada (e mantenha o processo vivo).

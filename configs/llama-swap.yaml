@@ -1,0 +1,86 @@
+# llama-swap — serve os modelos locais na porta 11434 (API OpenAI: /v1/chat/completions)
+# Documentado em docs/minipc-ryzen6800h-vulkan.md
+
+healthCheckTimeout: 300
+includeAliasesInList: true   # lista as variantes de reasoning (gpt-oss-20b:low|:high)
+
+macros:
+  server: >-
+    C:\LLM\llama.cpp\llama-server.exe --port ${PORT} -ngl 99 --flash-attn on --no-webui
+
+models:
+  gpt-oss-20b:
+    description: "gpt-oss-20b — padrão: chat, código, raciocínio (~15 t/s)"
+    cmd: ${server} -c 32768 -m C:\LLM\models\gpt-oss-20b-MXFP4.gguf
+    env:
+      - GGML_VK_FORCE_MMVQ=1
+    ttl: 900
+    filters:
+      # mesmo processo, sem recarregar: só muda o reasoning_effort do gpt-oss
+      setParamsByID:
+        "${MODEL_ID}":
+          chat_template_kwargs:
+            reasoning_effort: medium
+        "${MODEL_ID}:low":
+          chat_template_kwargs:
+            reasoning_effort: low
+        "${MODEL_ID}:high":
+          chat_template_kwargs:
+            reasoning_effort: high
+
+  gemma-4-26b:
+    description: "Gemma 4 26B-A4B UD-IQ4_XS (13.6 GB) — melhor PT-BR e imagens, mais lento (pensa antes)"
+    cmd: ${server} -c 16384 -m C:\LLM\models\gemma-4-26B-A4B-it-UD-IQ4_XS.gguf
+    env:
+      - GGML_VK_FORCE_MMVQ=1
+    ttl: 900
+
+  # --- Voz (TTS): POST /v1/audio/speech — ver docs/voz-e-embeddings.md ---
+  tts-rapido:
+    description: "Supertonic 3, voz M1 — rápido (RTF ~0.24, CPU)"
+    unlisted: true   # não é modelo de chat; usado pelo nome (RAG/voz)
+    cmd: C:\LLM\tts\.venv\Scripts\python.exe -I -X utf8 -W ignore C:\LLM\tts\tts_server.py --engine supertonic --port ${PORT}
+    aliases:
+      - supertonic
+    ttl: 900
+
+  tts-grave:
+    description: "OmniVoice, voz grave por descrição — mais natural, lento (RTF ~7, CPU)"
+    unlisted: true   # não é modelo de chat; usado pelo nome (RAG/voz)
+    cmd: C:\LLM\tts\.venv\Scripts\python.exe -I -X utf8 -W ignore C:\LLM\tts\tts_server.py --engine omnivoice --port ${PORT}
+    env:
+      - HF_HUB_DISABLE_SYMLINKS_WARNING=1
+    aliases:
+      - omnivoice
+    ttl: 900
+
+  # --- Embeddings: POST /v1/embeddings — ver docs/voz-e-embeddings.md ---
+  embed:
+    description: "Qwen3-Embedding-0.6B (Q8_0) — busca semântica/RAG em PT, vetores de 1024 dimensões"
+    unlisted: true   # não é modelo de chat; usado pelo nome (RAG/voz)
+    cmd: ${server} --embedding --pooling last -ub 8192 -c 8192 -m C:\LLM\models\Qwen3-Embedding-0.6B-Q8_0.gguf
+    aliases:
+      - qwen3-embedding
+      - text-embedding-3-small
+    ttl: 900
+
+routing:
+  router:
+    use: group
+    settings:
+      groups:
+        # chat: um modelo por vez (gpt-oss OU Gemma), sem derrubar a voz
+        chat:
+          swap: true
+          exclusive: false
+          members: [gpt-oss-20b, gemma-4-26b]
+        # voz: as duas podem ficar carregadas juntas e com um modelo de chat
+        voz:
+          swap: false
+          exclusive: false
+          members: [tts-rapido, tts-grave]
+        # embed: pequeno (~0.7 GB), convive com chat e voz
+        embed:
+          swap: false
+          exclusive: false
+          members: [embed]

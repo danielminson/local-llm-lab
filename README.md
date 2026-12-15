@@ -9,6 +9,10 @@ Objetivo final: achar o melhor modelo + motor para rodar como executor local do 
 - [docs/benchmarks.md](docs/benchmarks.md) — resultados medidos, um bloco por data
 - [docs/learnings.md](docs/learnings.md) — aprendizados e armadilhas
 - [docs/strata.md](docs/strata.md) — o motor Strata: instalação, flags, quirks
+- [docs/minipc-ryzen6800h-vulkan.md](docs/minipc-ryzen6800h-vulkan.md) — mini PC (Ryzen 6800H, iGPU Vulkan): benchmarks e otimização, histórico
+- [docs/voz-e-embeddings.md](docs/voz-e-embeddings.md) — TTS e embeddings testados no mini PC
+- [docs/qwen36-qualidade-em-codigo-real.md](docs/qwen36-qualidade-em-codigo-real.md) — Qwen3.6 em 14 entregas de código reais
+- [bench/](bench/) — scripts e resultados (`speed.sh`, `quality.sh`, `embed_test.py`); [configs/](configs/) — llama-swap e TTS
 - [docs/experiments.md](docs/experiments.md) — log de experimentos (o que foi tentado, resultado, próximo passo)
 
 ## Onde ficam os arquivos grandes (fora do repo)

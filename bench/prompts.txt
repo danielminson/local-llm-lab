@@ -1,0 +1,3 @@
+pt|Explique para um iniciante a diferença entre processo e thread no Linux, com uma analogia do dia a dia. Responda em português, no máximo 200 palavras.
+code|Escreva uma função Python que recebe uma lista de intervalos [inicio, fim] e retorna a lista com os intervalos sobrepostos mesclados. Inclua 3 testes com assert. Só o código.
+logic|Uma loja vende canetas a R$ 3 e cadernos a R$ 7. Ana gastou exatamente R$ 50 e comprou pelo menos um de cada. Liste todas as combinações possíveis (canetas, cadernos) e explique o raciocínio de forma curta.

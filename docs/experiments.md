@@ -12,5 +12,5 @@
 
 - **Executor local do omnimind continua sendo Qwen3.6-35B-A3B MTP no llama.cpp** (mesma nota no taskkit, 3x mais rápido).
 - Qwen4 Compact no Strata fica instalado e parado, só para reteste.
-- Em aberto, nada feito: `--tune thorough` no Strata; llama.cpp mais novo que reconheça o pre-tokenizer `qwen4` (para usar o UD-IQ2_XS de 24,5 GB que está em `E:\llm\models\qwen4-iq2xs\`); prefix reuse no Strata (cache hit ficou em ~71-73%).
+- Em aberto, nada feito: `--tune thorough` no Strata; llama.cpp mais novo que reconheça o pre-tokenizer `qwen4` (o UD-IQ2_XS de 24,5 GB foi apagado em 2026-12-15; teria de ser baixado de novo); prefix reuse no Strata (cache hit ficou em ~71-73%).
 - Originais nos repos privados (minipc-infra, tomei-diva, ios-dmp-assistant) não foram alterados nem marcados como migrados.
